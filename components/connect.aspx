@@ -9,6 +9,7 @@
 <body>
     <form id="form1" runat="server">
         <div>
+            <a href="../admin/index.aspx" />
         </div>
     </form>
 </body>

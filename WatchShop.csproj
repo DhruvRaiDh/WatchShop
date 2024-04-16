@@ -82,7 +82,6 @@
   <ItemGroup>
     <Content Include="admin\dashboard.aspx" />
     <Content Include="admin\index.aspx" />
-    <Content Include="components\connect.aspx" />
     <Content Include="css\admin_style.css" />
     <Content Include="css\style.css" />
     <Content Include="Global.asax" />
@@ -106,13 +105,6 @@
       <DependentUpon>index.aspx</DependentUpon>
     </Compile>
     <Compile Include="App_Start\WebApiConfig.cs" />
-    <Compile Include="components\connect.aspx.cs">
-      <DependentUpon>connect.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="components\connect.aspx.designer.cs">
-      <DependentUpon>connect.aspx</DependentUpon>
-    </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -129,6 +121,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="components\" />
     <Folder Include="Controllers\" />
     <Folder Include="images\" />
     <Folder Include="Models\" />

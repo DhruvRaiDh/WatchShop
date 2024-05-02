@@ -4,6 +4,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
 using System.Web.Configuration;
+using System.Web.Security;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -32,24 +33,23 @@ namespace WatchShop.components
                 }
             }
         }
-    }
-  /*  protected int GetAdminId()
-    {
-        if (User.Identity.IsAuthenticated)
+
+        private object GetAdminId()
         {
-            string[] roles = Roles.GetRolesForUser();
-            if (roles.Length > 0 && roles[0] == "Admin")
+            if (User.Identity.IsAuthenticated)
             {
-                return Convert.ToInt32(Membership.GetUser().ProviderUserKey);
+                string[] roles = Roles.GetRolesForUser();
+                if (roles.Length > 0 && roles[0] == "Admin")
+                {
+                    return Convert.ToInt32(Membership.GetUser().ProviderUserKey);
+                }
             }
+            return -1;
         }
-        return -1;
+
+        protected void updateProfileBtn_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("~/admin/update_profile.aspx");
+        }
     }
-
-    protected void updateProfileBtn_Click(object sender, EventArgs e)
-    {
-        Response.Redirect("~/admin/update_profile.aspx");
-    }*/
 }
-
-

@@ -8,9 +8,9 @@
 //------------------------------------------------------------------------------
 
 
-namespace WatchShop.components
+namespace WatchShop.admin
 {
-    public partial class logout
+    public partial class users_accounts
     {
 
         /// <summary>

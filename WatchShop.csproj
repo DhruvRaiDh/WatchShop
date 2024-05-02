@@ -44,7 +44,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Management" />
     <Reference Include="System.Net.Http" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Transactions" />
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Web.ApplicationServices" />
@@ -80,10 +83,24 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="about.aspx" />
+    <Content Include="admin\admin.aspx" />
+    <Content Include="admin\admin_accounts.aspx" />
+    <Content Include="admin\admin_login.aspx" />
     <Content Include="admin\dashboard.aspx" />
-    <Content Include="admin\index.aspx" />
+    <Content Include="admin\Index.aspx" />
+    <Content Include="admin\messages.aspx" />
+    <Content Include="admin\placed_orders.aspx" />
+    <Content Include="admin\products.aspx" />
+    <Content Include="admin\update_product.aspx" />
+    <Content Include="admin\update_profile.aspx" />
+    <Content Include="admin\users_accounts.aspx" />
     <Content Include="components\admin_header.aspx" />
-    <Content Include="components\logout.aspx" />
+    <Content Include="components\admin_logout.aspx" />
+    <Content Include="components\footer.aspx" />
+    <Content Include="components\user_header.aspx" />
+    <Content Include="components\user_logout.aspx" />
+    <Content Include="components\wishlist_cart.aspx" />
     <Content Include="css\admin_style.css" />
     <Content Include="css\style.css" />
     <Content Include="Global.asax" />
@@ -92,6 +109,34 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="about.aspx.cs">
+      <DependentUpon>about.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="about.aspx.designer.cs">
+      <DependentUpon>about.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\admin.aspx.cs">
+      <DependentUpon>admin.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\admin.aspx.designer.cs">
+      <DependentUpon>admin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\admin_accounts.aspx.cs">
+      <DependentUpon>admin_accounts.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\admin_accounts.aspx.designer.cs">
+      <DependentUpon>admin_accounts.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\admin_login.aspx.cs">
+      <DependentUpon>admin_login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\admin_login.aspx.designer.cs">
+      <DependentUpon>admin_login.aspx</DependentUpon>
+    </Compile>
     <Compile Include="admin\dashboard.aspx.cs">
       <DependentUpon>dashboard.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -99,12 +144,56 @@
     <Compile Include="admin\dashboard.aspx.designer.cs">
       <DependentUpon>dashboard.aspx</DependentUpon>
     </Compile>
-    <Compile Include="admin\index.aspx.cs">
-      <DependentUpon>index.aspx</DependentUpon>
+    <Compile Include="admin\Index.aspx.cs">
+      <DependentUpon>Index.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="admin\index.aspx.designer.cs">
-      <DependentUpon>index.aspx</DependentUpon>
+    <Compile Include="admin\Index.aspx.designer.cs">
+      <DependentUpon>Index.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\messages.aspx.cs">
+      <DependentUpon>messages.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\messages.aspx.designer.cs">
+      <DependentUpon>messages.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\MySqlCommand.cs" />
+    <Compile Include="admin\MySqlConnection.cs" />
+    <Compile Include="admin\placed_orders.aspx.cs">
+      <DependentUpon>placed_orders.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\placed_orders.aspx.designer.cs">
+      <DependentUpon>placed_orders.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\products.aspx.cs">
+      <DependentUpon>products.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\products.aspx.designer.cs">
+      <DependentUpon>products.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\update_product.aspx.cs">
+      <DependentUpon>update_product.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\update_product.aspx.designer.cs">
+      <DependentUpon>update_product.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\update_profile.aspx.cs">
+      <DependentUpon>update_profile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\update_profile.aspx.designer.cs">
+      <DependentUpon>update_profile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\users_accounts.aspx.cs">
+      <DependentUpon>users_accounts.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\users_accounts.aspx.designer.cs">
+      <DependentUpon>users_accounts.aspx</DependentUpon>
     </Compile>
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="components\admin_header.aspx.cs">
@@ -114,13 +203,41 @@
     <Compile Include="components\admin_header.aspx.designer.cs">
       <DependentUpon>admin_header.aspx</DependentUpon>
     </Compile>
-    <Compile Include="components\DatabaseHelper.cs" />
-    <Compile Include="components\logout.aspx.cs">
-      <DependentUpon>logout.aspx</DependentUpon>
+    <Compile Include="components\admin_logout.aspx.cs">
+      <DependentUpon>admin_logout.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="components\logout.aspx.designer.cs">
-      <DependentUpon>logout.aspx</DependentUpon>
+    <Compile Include="components\admin_logout.aspx.designer.cs">
+      <DependentUpon>admin_logout.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="components\DatabaseHelper.cs" />
+    <Compile Include="components\footer.aspx.cs">
+      <DependentUpon>footer.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="components\footer.aspx.designer.cs">
+      <DependentUpon>footer.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="components\user_header.aspx.cs">
+      <DependentUpon>user_header.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="components\user_header.aspx.designer.cs">
+      <DependentUpon>user_header.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="components\user_logout.aspx.cs">
+      <DependentUpon>user_logout.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="components\user_logout.aspx.designer.cs">
+      <DependentUpon>user_logout.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="components\wishlist_cart.aspx.cs">
+      <DependentUpon>wishlist_cart.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="components\wishlist_cart.aspx.designer.cs">
+      <DependentUpon>wishlist_cart.aspx</DependentUpon>
     </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>

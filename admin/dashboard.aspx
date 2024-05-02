@@ -1,124 +1,93 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="dashboard.aspx.cs" Inherits="WatchShop.admin.dashboard" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="dashboard.aspx.cs" Inherits="WatchShop.admin.dashboard" %>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>dashboard</title>
+   <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>dashboard</title>
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
 
-    <link rel="stylesheet" href="../css/admin_style.css">
-
+   <link rel="stylesheet" href="../css/admin_style.css">
+  
 </head>
 <body>
+     <div id="menuContent" runat="server">
+        #Include virtual="../components/admin_header.aspx"
+</div>
+<form id="form1" runat="server">
+   <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
 
-    <%@ Import Namespace="WatchShop.components" %>
+   <section class="dashboard">
 
-    <script runat="server">
-        protected void Page_Load(object sender, EventArgs e)
-        {
-            if (Session["admin_id"] == null)
-            {
-                Response.Redirect("admin_login.aspx");
-            }
-        }
-    </script>
+      <h1 class="heading">dashboard</h1>
 
-    <form id="form1" runat="server">
-        <header class="header">
+      <div class="box-container">
 
-            <section class="flex">
+         <div class="box">
+            <h3>welcome!</h3>
+            <p><asp:Label ID="lblName" runat="server"></asp:Label></p>
+            <asp:HyperLink ID="hlUpdateProfile" runat="server" NavigateUrl="~/update_profile.aspx" CssClass="btn">update profile</asp:HyperLink>
+         </div>
 
-                <a href="../admin/dashboard.aspx" class="logo">Admin<span>Panel</span></a>
+         <div class="box">
+            <h3><span>$</span><asp:Label ID="lblTotalPendings" runat="server"></asp:Label><span>/-</span></h3>
+            <p>total pendings</p>
+            <asp:HyperLink ID="hlPlacedOrders" runat="server" NavigateUrl="~/placed_orders.aspx" CssClass="btn">see orders</asp:HyperLink>
+         </div>
 
-                <nav class="navbar">
-                    <a href="../admin/dashboard.aspx">home</a>
-                    <a href="../admin/products.aspx">products</a>
-                    <a href="../admin/placed_orders.aspx">orders</a>
-                    <a href="../admin/admin_accounts.aspx">admins</a>
-                    <a href="../admin/users_accounts.aspx">users</a>
-                    <a href="../admin/messages.aspx">messages</a>
-                </nav>
+         <div class="box">
+            <h3><span>$</span><asp:Label ID="lblTotalCompletes" runat="server"></asp:Label><span>/-</span></h3>
+            <p>completed orders</p>
+            <asp:HyperLink ID="hlPlacedOrders2" runat="server" NavigateUrl="~/placed_orders.aspx" CssClass="btn">see orders</asp:HyperLink>
+         </div>
 
-                <div class="icons">
-                    <div id="menu-btn" class="fas fa-bars"></div>
-                    <div id="user-btn" class="fas fa-user"></div>
-                </div>
+         <div class="box">
+            <h3><asp:Label ID="lblNumberOfOrders" runat="server"></asp:Label></h3>
+            <p>orders placed</p>
+            <asp:HyperLink ID="hlPlacedOrders3" runat="server" NavigateUrl="~/placed_orders.aspx" CssClass="btn">see orders</asp:HyperLink>
+         </div>
 
-                <div class="profile">
-                    <p runat="server" id="adminName"></p>
-                    <a href="update_profile.aspx" class="btn">update profile</a>
-                    <a href="logout.aspx" class="delete-btn" onclick="return confirm('logout from the website?');">logout</a>
-                </div>
+         <div class="box">
+            <h3><asp:Label ID="lblNumberOfProducts" runat="server"></asp:Label></h3>
+            <p>products added</p>
+            <asp:HyperLink ID="hlProducts" runat="server" NavigateUrl="~/products.aspx" CssClass="btn">see products</asp:HyperLink>
+         </div>
 
-            </section>
+         <div class="box">
+            <h3><asp:Label ID="lblNumberOfUsers" runat="server"></asp:Label></h3>
+            <p>normal users</p>
+            <asp:HyperLink ID="hlUsersAccounts" runat="server" NavigateUrl="~/users_accounts.aspx" CssClass="btn">see users</asp:HyperLink>
+         </div>
 
-        </header>
+         <div class="box">
+            <h3><asp:Label ID="lblNumberOfAdmins" runat="server"></asp:Label></h3>
+            <p>admin users</p>
+            <asp:HyperLink ID="hlAdminAccounts" runat="server" NavigateUrl="~/admin_accounts.aspx" CssClass="btn">see admins</asp:HyperLink>
+         </div>
 
-        <section class="dashboard">
+         <div class="box">
+            <h3><asp:Label ID="lblNumberOfMessages" runat="server"></asp:Label></h3>
+            <p>new messages</p>
+            <asp:HyperLink ID="hlMessages" runat="server" NavigateUrl="~/messages.aspx" CssClass="btn">see messages</asp:HyperLink>
+         </div>
 
-            <h1 class="heading">dashboard</h1>
+      </div>
 
-            <div class="box-container">
+   </section>
 
-                <div class="box">
-                    <h3>welcome!</h3>
-                    <p runat="server" id="adminFullName"></p>
-                    <a href="update_profile.aspx" class="btn">update profile</a>
-                </div>
+   <asp:UpdatePanel ID="UpdatePanel1" runat="server">
+      <ContentTemplate>
+        <asp:Label ID="Label1" runat="server"></asp:Label>
 
-                <div class="box">
-                    <h3><span>$</span><asp:Literal runat="server" ID="totalPendings" /><span>/-</span></h3>
-                    <p>total pendings</p>
-                    <a href="placed_orders.aspx" class="btn">see orders</a>
-                </div>
+      </ContentTemplate>
+   </asp:UpdatePanel>
 
-                <div class="box">
-                    <h3><span>$</span><asp:Literal runat="server" ID="totalCompletes" /><span>/-</span></h3>
-                    <p>completed orders</p>
-                    <a href="placed_orders.aspx" class="btn">see orders</a>
-                </div>
+</form>
 
-                <div class="box">
-<h3><asp:Literal runat="server" ID="numberOfOrders" /></h3>
-                    <p>orders placed</p>
-                    <a href="placed_orders.aspx" class="btn">see orders</a>
-                </div>
+<script src="../js/admin_script.js"></script>
+    </body>
+    </html>
 
-                <div class="box">
-                    <h3><asp:Literal runat="server" ID="numberOfProducts" /></h3>
-                    <p>products added</p>
-                    <a href="products.aspx" class="btn">see products</a>
-                </div>
-
-                <div class="box">
-                    <h3><asp:Literal runat="server" ID="numberOfUsers" /></h3>
-                    <p>normal users</p>
-                    <a href="users_accounts.aspx" class="btn">see users</a>
-                </div>
-
-                <div class="box">
-                    <h3><asp:Literal runat="server" ID="numberOfAdmins" /></h3>
-                    <p>admin users</p>
-                    <a href="admin_accounts.aspx" class="btn">see admins</a>
-                </div>
-
-                <div class="box">
-                    <h3><asp:Literal runat="server" ID="numberOfMessages" /></h3>
-                    <p>new messages</p>
-                    <a href="messagess.aspx" class="btn">see messages</a>
-                </div>
-
-            </div>
-
-        </section>
-
-    </form>
-
-    <script src="../js/admin_script.js"></script>
-
-</body>
-</html>

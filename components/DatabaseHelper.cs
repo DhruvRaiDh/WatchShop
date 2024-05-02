@@ -58,6 +58,11 @@ namespace WatchShop.components
                 }
             }
         }
+
+        internal static void ExecuteNonQuery(string query, SqlParameter sqlParameter)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
         /*   public static SqlConnection GetConnection()

@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="admin_header.aspx.cs" Inherits="WatchShop.components.admin_header" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="admin_header.aspx.cs" Inherits="WatchShop.components.admin_header" %>
 
 <!DOCTYPE html>
 
@@ -32,12 +32,12 @@
                     <asp:LoginView runat="server">
                         <LoggedInTemplate>
                             <asp:LoginName runat="server" />
-                            <asp:LoginStatus runat="server" LogoutAction="Redirect" LogoutPageUrl="~/admin/admin_logout.aspx" />
+                            <asp:LoginStatus runat="server" LogoutAction="Redirect" LogoutPageUrl="~/components/logout.aspx" />
                         </LoggedInTemplate>
                         <AnonymousTemplate>
                             <div class="flex-btn">
                                 <asp:HyperLink runat="server" ID="registerLink" NavigateUrl="../admin/register_admin.aspx" Text="register" />
-                                <asp:HyperLink runat="server" ID="loginLink" NavigateUrl="../admin/admin_login.aspx" Text="login" />
+                                <asp:HyperLink runat="server" ID="loginLink" NavigateUrl="~/admin/admin_login.aspx" Text="login" />
                             </div>
                         </AnonymousTemplate>
                     </asp:LoginView>

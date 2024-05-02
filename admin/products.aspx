@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="logout.aspx.cs" Inherits="WatchShop.components.logout" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="products.aspx.cs" Inherits="WatchShop.admin.products" %>
 
 <!DOCTYPE html>
 

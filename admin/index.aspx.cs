@@ -1,75 +1,103 @@
 ﻿using System;
-using System.Data;
+using System.Collections.Generic;
 using System.Data.SqlClient;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Web;
+using System.Web.UI;
 using System.Web.UI.WebControls;
 
 namespace WatchShop.admin
 {
-    public partial class index : System.Web.UI.Page
+    public partial class Index : System.Web.UI.Page
     {
-        private readonly string connectionString = "Data Source=DHRUV_RAIYANI\\SQLEXPRESS;Initial Catalog=WatchShop;Integrated Security=True";
+        private static readonly string connectionString = "Data Source=DHRUV_RAIYANI\\SQLEXPRESS;Initial Catalog=WatchShop;Integrated Security=True";
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (IsPostBack)
             {
-                string name = Request.Form["name"];
-                string password = Request.Form["password"];
-
-                try
+                // Display messages
+                if (Session["messages"] != null)
                 {
-                    using (SqlConnection connection = new SqlConnection(connectionString))
-                    {
-                        connection.Open();
+                    StringBuilder messages = (StringBuilder)Session["messages"];
 
-                        // Query to validate user credentials
-                        string query = "SELECT * FROM admins WHERE name = @name AND password = @password";
-                        SqlCommand command = new SqlCommand(query, connection);
-                        command.Parameters.AddWithValue("@name", name);
-                        command.Parameters.AddWithValue("@password", password);
-
-                        // Execute query
-                        DataTable result = new DataTable();
-                        using (SqlDataAdapter adapter = new SqlDataAdapter(command))
-                        {
-                            adapter.Fill(result);
-                        }
-
-                        if (result.Rows.Count > 0)
-                        {
-                            // Authentication successful
-                            Session["admin_id"] = result.Rows[0]["id"];
-                            Response.Redirect("dashboard.aspx"); // Redirect to dashboard
-                        }
-                        else
-                        {
-                            // Authentication failed
-                            ErrorMessage = "Incorrect username or password!";
-                            // Add some debugging information
-                            Console.WriteLine("Authentication failed. Redirect not executed.");
-                        }
-                    }
+                    Session["messages"] = null;
                 }
-                catch (SqlException ex)
+            }
+
+        }
+        protected void Page_Init(object sender, EventArgs e)
+        {
+            txtName = (TextBox)FindControl("txtName");
+            txtPassword = (TextBox)FindControl("txtPassword"); // Corrected control name
+        }
+
+        protected void btnLogin_Click(object sender, EventArgs e)
+        {
+            // Clear messages
+            Session["messages"] = null;
+
+            string name = txtName.Text;
+            string pass = txtPassword.Text;
+
+            // Hash the password using a secure hashing algorithm (e.g., bcrypt)
+            // For simplicity, I'm using SHA1 here, but you should use a more secure algorithm
+            string hashedPass = GetSha1Hash(pass);
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+
+                SqlCommand selectAdmin = new SqlCommand("SELECT * FROM admins WHERE name = @name AND password = @password", conn);
+                selectAdmin.Parameters.AddWithValue("@name", name);
+                selectAdmin.Parameters.AddWithValue("@password", hashedPass);
+
+                SqlDataReader reader = selectAdmin.ExecuteReader();
+
+                if (reader.HasRows)
                 {
-                    // Log or display SQL exception details
-                    ErrorMessage = "SQL Error: " + ex.Message;
-                    Console.WriteLine("SQL Error: " + ex.Message);
-                    // Optionally, you can throw the exception again to propagate it further
-                    throw;
+                    reader.Read();
+                    int adminId = (int)reader["id"];
+
+                    // Store the admin ID in the session
+                    Session["admin_id"] = adminId;
+
+                    // Redirect to the dashboard
+                    Response.Redirect("dashboard.aspx");
                 }
-                catch (Exception ex)
+                else
                 {
-                    // Handle other exceptions
-                    ErrorMessage = "An error occurred while processing your request.";
-                    Console.WriteLine("Error: " + ex.Message);
-                    // Optionally, you can throw the exception again to propagate it further
-                    throw;
+                    // Add an error message
+                    StringBuilder messages = (Session["messages"] == null) ? new StringBuilder() : (StringBuilder)Session["messages"];
+                    messages.AppendLine("Incorrect username or password!");
+                    Session["messages"] = messages;
                 }
             }
         }
 
+        private string GetSha1Hash(string input)
+        {
+            using (SHA1 sha1 = SHA1.Create())
+            {
+                byte[] inputBytes = Encoding.ASCII.GetBytes(input);
+                byte[] hashBytes = sha1.ComputeHash(inputBytes);
 
-        public string ErrorMessage { get; set; }
+                StringBuilder sb = new StringBuilder();
+                for (int i = 0; i < hashBytes.Length; i++)
+                {
+                    sb.Append(hashBytes[i].ToString("X2"));
+                }
+                return sb.ToString();
+            }
+        }
+
+        private Control CreateMessageDiv(string message)
+        {
+            LiteralControl messageLiteral = new LiteralControl();
+            messageLiteral.Text = $"<div class=\"message\"><span>{message}</span><i class=\"fas fa-times\" onclick=\"this.parentElement.remove();\"></i></div>";
+            return messageLiteral;
+        }
     }
 }
